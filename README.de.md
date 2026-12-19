@@ -4,7 +4,7 @@
 
 Ein typsicheres Vier gewinnt (Connect Four) mit **React 18**, **Vite** und **TypeScript** – 7 × 6-Brett, fallende Steine mit Animation,
 Zwei-Spieler-Modus und drei KI-Stufen, angetrieben von einem **Bitboard-Negamax mit α-β-Beschneidung, Transpositionstabelle und iterativer Vertiefung**.
-Läuft eigenständig **und** als eines der fünfzehn Spiele von **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** –
+Läuft eigenständig **und** als eines der achtzehn Spiele von **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** –
 spiele es unter [dulzoltan.hu/arcade/#/play/connect4](https://dulzoltan.hu/arcade/#/play/connect4).
 
 [![CI](https://github.com/ZoliQua/Connect-Four-Game/actions/workflows/ci.yml/badge.svg)](https://github.com/ZoliQua/Connect-Four-Game/actions/workflows/ci.yml)
@@ -54,6 +54,9 @@ Jedes Spiel ist ein eigenständiges Repo, das sich auch in das Portal einklinkt.
 | ♠️ Solitaire | [Solitaire-Game](https://github.com/ZoliQua/Solitaire-Game) | Karten |
 | 🎴 Ulti | [Ulti-Game](https://github.com/ZoliQua/Ulti-Game) | Karten |
 | 🂡 Snapszer | [Snapszer-Game](https://github.com/ZoliQua/Snapszer-Game) | Karten |
+| ♟️ Dame | [Checkers-Game](https://github.com/ZoliQua/Checkers-Game) | Strategie |
+| 🔳 Sudoku | [Sudoku-Game](https://github.com/ZoliQua/Sudoku-Game) | Logik |
+| 🖼️ Nonogramm | [Nonogram-Game](https://github.com/ZoliQua/Nonogram-Game) | Logik |
 
 ## ✨ Funktionen
 
