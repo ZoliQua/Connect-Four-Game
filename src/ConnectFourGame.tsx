@@ -268,7 +268,10 @@ export function ConnectFourGame(props: ArcadeGameProps = {}) {
     else drop(state.focusCol);
   }, [status, start, newRound, togglePause, drop, state.focusCol]);
 
+  // Set once the overlay is known (below): the key hook lets the card take Space / Enter from a click-focused button.
+  const overlayUpRef = useRef(false);
   useConnectFourKeys({
+    overlayUp: () => overlayUpRef.current,
     confirmOpen,
     onConfirm: confirmReset,
     onCancel: cancelReset,
@@ -365,6 +368,8 @@ export function ConnectFourGame(props: ArcadeGameProps = {}) {
       actions: [{ label: finished ? t('newSeries') : t('nextRound'), onClick: newRound, primary: true, kbd: 'R' }],
     };
   }
+
+  overlayUpRef.current = overlay !== null;
 
   const range = ranked ? winScoreRange(state.mode as Exclude<Mode, 'pvp'>) : null;
 

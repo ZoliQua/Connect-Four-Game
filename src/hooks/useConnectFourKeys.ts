@@ -19,10 +19,24 @@ export type ConnectFourKeyHandlers = {
   onCycleMode: () => void;
   /** `C` asks for confirmation; Shift+C resets immediately. */
   onResetScores: (skipConfirm: boolean) => void;
+  /** True while an overlay card (start, pause, result, confirm) is shown. */
+  overlayUp?: () => boolean;
 };
 
 const isButtonTarget = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement && (target.tagName === 'BUTTON' || target.getAttribute('role') === 'button');
+
+/**
+ * Whether Space / Enter belong to the focused button rather than to the game. While an overlay card is shown, a
+ * button outside it that took focus from a pointer press (`clickFocused`) gives the keys up to the card, so the
+ * card's shortcut works and the key does not re-click that button. A button reached with the keyboard, or one
+ * inside the card, keeps them. (`:focus-visible` cannot tell: Chrome turns it on with the key press itself.)
+ */
+const keyStaysOnButton = (target: EventTarget | null, overlayUp: boolean, clickFocused: EventTarget | null): boolean => {
+  if (!isButtonTarget(target)) return false;
+  if (!overlayUp || (target as HTMLElement).closest('.arc-overlay')) return true;
+  return target !== clickFocused;
+};
 
 /**
  * One window `keydown` listener for the component's lifetime; handlers are
@@ -35,7 +49,18 @@ export const useConnectFourKeys = (handlers: ConnectFourKeyHandlers): void => {
   ref.current = handlers;
 
   useEffect(() => {
+    // The element a pointer press focused (a click on a setup button); a key press or keyboard focus clears it.
+    let pressing = false;
+    let clickFocused: EventTarget | null = null;
+    const onPointerDown = () => {
+      pressing = true;
+    };
+    const onFocusIn = (e: FocusEvent) => {
+      clickFocused = pressing ? e.target : null;
+      pressing = false;
+    };
     const onKey = (event: KeyboardEvent) => {
+      pressing = false;
       if (shouldIgnoreKey(event)) return;
       const h = ref.current;
       const key = event.key;
@@ -74,8 +99,10 @@ export const useConnectFourKeys = (handlers: ConnectFourKeyHandlers): void => {
       if (key === 'Enter' || key === ' ') {
         // A focused button (a board column, Pause, an overlay action) activates
         // itself natively; handling it here too would act twice.
-        if (isButtonTarget(event.target)) return;
+        if (keyStaysOnButton(event.target, h.overlayUp?.() ?? false, clickFocused)) return;
         event.preventDefault();
+        // A click-focused button gives the key up: drop its focus so the key's release cannot click it as well.
+        if (isButtonTarget(event.target)) (event.target as HTMLElement).blur();
         h.onPrimary();
         return;
       }
@@ -100,6 +127,12 @@ export const useConnectFourKeys = (handlers: ConnectFourKeyHandlers): void => {
       }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onPointerDown, true);
+    window.addEventListener('focusin', onFocusIn, true);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onPointerDown, true);
+      window.removeEventListener('focusin', onFocusIn, true);
+    };
   }, []);
 };
