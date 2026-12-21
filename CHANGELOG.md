@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.2] — 2026-12-21
+
+### Fixed
+- The overlay shortcuts (Start with Space) work after a mouse click on a setup button (a level or mode): the card takes
+  the key instead of the clicked control. A control reached with the keyboard, or one inside the card, still answers the
+  key itself.
+
 ## [1.2.1] — 2026-12-19
 
 ### Changed
