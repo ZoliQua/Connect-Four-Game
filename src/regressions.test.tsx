@@ -40,3 +40,34 @@ describe('overlay shortcuts after a mouse click', () => {
     expect(screen.getByRole('dialog', { name: 'Connect Four' })).toBeTruthy();
   });
 });
+
+/** The key pressed on whatever has focus, as a browser sends it. */
+const keyActive = (k: string) => act(() => void fireEvent.keyDown(document.activeElement ?? window, { key: k }));
+
+describe('keyboard-only play keeps the card keys', () => {
+  it('P then Space resumes while a column has keyboard focus', () => {
+    render(<ConnectFourGame />);
+    keyActive(' ');
+    act(() => document.querySelector<HTMLElement>('[data-col="3"]')!.focus()); // Tab onto a column
+    keyActive('ArrowRight');
+    expect(document.activeElement?.getAttribute('data-col')).toBe('4');
+    keyActive('p');
+    expect(screen.getByRole('dialog', { name: 'Paused' })).toBeTruthy();
+    keyActive(' ');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement?.getAttribute('data-col')).toBe('4'); // keyboard focus stays on the board
+  });
+
+  it('a level button that had keyboard focus and is then clicked gives Space to the card', () => {
+    render(<ConnectFourGame />);
+    const hard = button('Hard');
+    act(() => hard.focus());
+    act(() => {
+      fireEvent.pointerDown(hard, { button: 0 });
+      fireEvent.pointerUp(hard, { button: 0 });
+      fireEvent.click(hard);
+    });
+    keyOn(hard, ' ');
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+});

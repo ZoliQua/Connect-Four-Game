@@ -30,11 +30,16 @@ const isButtonTarget = (target: EventTarget | null): boolean =>
  * Whether Space / Enter belong to the focused button rather than to the game. While an overlay card is shown, a
  * button outside it that took focus from a pointer press (`clickFocused`) gives the keys up to the card, so the
  * card's shortcut works and the key does not re-click that button. A button reached with the keyboard, or one
- * inside the card, keeps them. (`:focus-visible` cannot tell: Chrome turns it on with the key press itself.)
+ * inside the card, keeps them; a control of the locked board (a square, a cell, a pile) never does.
+ * (`:focus-visible` cannot tell: Chrome turns it on with the key press itself.)
  */
 const keyStaysOnButton = (target: EventTarget | null, overlayUp: boolean, clickFocused: EventTarget | null): boolean => {
   if (!isButtonTarget(target)) return false;
-  if (!overlayUp || (target as HTMLElement).closest('.arc-overlay')) return true;
+  if (!overlayUp) return true;
+  const el = target as HTMLElement;
+  if (el.closest('.arc-overlay')) return true;
+  // A control of the (locked) board never answers while a card is up, even with keyboard focus: the card takes it.
+  if (el.closest('.arc-game__board')) return false;
   return target !== clickFocused;
 };
 
@@ -52,8 +57,11 @@ export const useConnectFourKeys = (handlers: ConnectFourKeyHandlers): void => {
     // The element a pointer press focused (a click on a setup button); a key press or keyboard focus clears it.
     let pressing = false;
     let clickFocused: EventTarget | null = null;
-    const onPointerDown = () => {
+    const onPointerDown = (e: PointerEvent) => {
       pressing = true;
+      // A press on the control that already has focus fires no focusin: it is click-focused from now on.
+      const active = document.activeElement;
+      if (active && active !== document.body && e.target instanceof Node && active.contains(e.target)) clickFocused = active;
     };
     const onFocusIn = (e: FocusEvent) => {
       clickFocused = pressing ? e.target : null;
@@ -102,7 +110,7 @@ export const useConnectFourKeys = (handlers: ConnectFourKeyHandlers): void => {
         if (keyStaysOnButton(event.target, h.overlayUp?.() ?? false, clickFocused)) return;
         event.preventDefault();
         // A click-focused button gives the key up: drop its focus so the key's release cannot click it as well.
-        if (isButtonTarget(event.target)) (event.target as HTMLElement).blur();
+        if (event.target === clickFocused && isButtonTarget(event.target)) (event.target as HTMLElement).blur();
         h.onPrimary();
         return;
       }
