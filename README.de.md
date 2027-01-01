@@ -4,7 +4,7 @@
 
 Ein typsicheres Vier gewinnt (Connect Four) mit **React 18**, **Vite** und **TypeScript** – 7 × 6-Brett, fallende Steine mit Animation,
 Zwei-Spieler-Modus und drei KI-Stufen, angetrieben von einem **Bitboard-Negamax mit α-β-Beschneidung, Transpositionstabelle und iterativer Vertiefung**.
-Läuft eigenständig **und** als eines der einundzwanzig Spiele von **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** –
+Läuft eigenständig **und** als eines der vierundzwanzig Spiele von **[Zoltan's Arcade](https://github.com/ZoliQua/Arcade-Game-Center)** –
 spiele es unter [dulzoltan.hu/arcade/#/play/connect4](https://dulzoltan.hu/arcade/#/play/connect4).
 
 [![CI](https://github.com/ZoliQua/Connect-Four-Game/actions/workflows/ci.yml/badge.svg)](https://github.com/ZoliQua/Connect-Four-Game/actions/workflows/ci.yml)
@@ -60,6 +60,9 @@ Jedes Spiel ist ein eigenständiges Repo, das sich auch in das Portal einklinkt.
 | 🌓 Reversi | [Reversi-Game](https://github.com/ZoliQua/Reversi-Game) | Strategie |
 | 🀫 Mahjong-Solitär | [Mahjong-Solitaire-Game](https://github.com/ZoliQua/Mahjong-Solitaire-Game) | Puzzle |
 | 🔤 Worträtsel | [Word-Guess-Game](https://github.com/ZoliQua/Word-Guess-Game) | Wortspiel |
+| ⭕ Mühle | [Mill-Game](https://github.com/ZoliQua/Mill-Game) | Strategie |
+| 🎲 Würfelpoker | [Dice-Poker-Game](https://github.com/ZoliQua/Dice-Poker-Game) | Würfel |
+| 🚀 Raketenabwehr | [Missile-Defense-Game](https://github.com/ZoliQua/Missile-Defense-Game) | Shooter |
 
 ## ✨ Funktionen
 
